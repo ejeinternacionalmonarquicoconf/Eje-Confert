@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EJE MONÁRQUICO CONFERT | SOBERANÍA TOTAL</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;700&display=swap');
+
+        :root {
+            --oro-solido: #d4af37;
+            --oro-brillo: #f9e076;
+            --negro-absoluto: #020202;
+            --azul-noche: #0a0c12;
+            --gris-ceniza: #1c1c1c;
+            --rojo-sangre: #8b0000;
+            --neblina: rgba(28, 28, 28, 0.8);
+        }
+
+        * { cursor: crosshair; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--negro-absoluto);
+            background: radial-gradient(circle at center, var(--azul-noche) 0%, var(--negro-absoluto) 100%);
+            color: #d1d1d1;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- AMBIENTE BOSQUE GRIS --- */
+        .neblina-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* --- NAVEGACIÓN MECÁNICA: EL OJO DEL EJE --- */
+        .mando-central {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(to bottom, transparent, var(--negro-absoluto));
+        }
+
+        .ojo-wrapper {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ojo-eje {
+            width: 100px;
+            height: 100px;
+            background: #000;
+            border: 1px solid var(--gris-ceniza);
+            border-radius: 80% 10%;
+            transform: rotate(45deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        .ojo-eje .pupila {
+            width: 15px;
+            height: 15px;
+            background: #111;
+            border-radius: 50%;
+            transition: 0.8s;
+        }
+
+        .ojo-wrapper:hover .ojo-eje {
+            border-color: var(--oro-solido);
+            box-shadow: 0 0 50px var(--oro-solido);
+            transform: rotate(45deg) scale(1.1);
+        }
+
+        .ojo-wrapper:hover .pupila {
+            background: var(--oro-solido);
+            box-shadow: 0 0 20px var(--oro-brillo);
+            transform: scale(1.8);
+        }
+
+        /* Menú Circular (Reloj) */
+        .menu-circular {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: 1s;
+            transform: rotate(-180deg) scale(0.5);
+        }
+
+        .ojo-wrapper:hover .menu-circular {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+
+        .nodo-mando {
+            position: absolute;
+            text-decoration: none;
+            color: var(--oro-solido);
+            font-family: 'Cinzel';
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nodo-mando:hover { color: white; text-shadow: 0 0 10px var(--oro-solido); }
+
+        /* Posiciones del Reloj */
+        .n-1 { top: 0; left: 50%; transform: translateX(-50%); } /* Inicio */
+        .n-2 { top: 25%; right: 0; } /* Bosque Gris */
+        .n-3 { bottom: 25%; right: 0; } /* Enemigos */
+        .n-4 { bottom: 0; left: 50%; transform: translateX(-50%); } /* Doctrina */
+        .n-5 { bottom: 25%; left: 0; } /* Acceso */
+        .bloqueado { color: #444; font-style: italic; cursor: not-allowed; }
+
+        /* --- SECCIONES --- */
+        section { padding: 100px 10% 100px 10%; border-bottom: 1px solid #111; }
+        h2 { font-family: 'Cinzel'; font-size: 2.5rem; letter-spacing: 5px; color: var(--oro-solido); text-align: center; }
+
+        /* --- ENEMIGOS (PURGA) --- */
+        .grid-enemigos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card-enemigo {
+            background: rgba(10, 0, 0, 0.4);
+            border: 1px solid var(--rojo-sangre);
+            padding: 30px;
+            transition: 0.5s;
+        }
+
+        .card-enemigo:hover {
+            background: var(--rojo-sangre);
+            transform: translateY(-10px);
+        }
+
+        .card-enemigo h4 { font-family: 'Cinzel'; color: #ff4d4d; margin-bottom: 15px; }
+
+        /* --- DOCTRINA CONFERT (SISTEMA INTEGRADO) --- */
+        .doctrina-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+        }
+
+        .punto-doctrina {
+            border-left: 2px solid var(--oro-solido);
+            padding-left: 25px;
+            margin-bottom: 40px;
+        }
+
+        .punto-doctrina h3 { font-family: 'Cinzel'; color: var(--oro-solido); }
+
+        /* --- RECLUTAMIENTO --- */
+        .form-confert {
+            max-width: 700px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 50px;
+            border: 1px solid #222;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: #000;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-family: 'Montserrat';
+        }
+
+        .btn-juramento {
+            width: 100%;
+            background: var(--oro-solido);
+            color: #000;
+            padding: 20px;
+            font-family: 'Cinzel';
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .btn-juramento:hover { background: #fff; box-shadow: 0 0 30px var(--oro-solido); }
+
+        .links-sociales {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .links-sociales a {
+            color: var(--oro-solido);
+            text-decoration: none;
+            margin: 0 20px;
+            font-family: 'Cinzel';
+            font-size: 0.9rem;
+        }
+
+        footer { text-align: center; padding: 50px; opacity: 0.3; font-family: 'Cinzel'; font-size: 0.7rem; }
+
+        @media (max-width: 768px) {
+            .ojo-wrapper { transform: scale(0.8); }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="neblina-container"></div>
+
+    <header class="mando-central" id="inicio">
+        <div class="ojo-wrapper">
+            <div class="ojo-eje">
+                <div class="pupila"></div>
+            </div>
+            <nav class="menu-circular">
+                <a href="#inicio" class="nodo-mando n-1">CENTRO DE MANDO</a>
+                <a href="#bosque-gris" class="nodo-mando n-2">BOSQUE GRIS</a>
+                <a href="#enemigos" class="nodo-mando n-3">ENEMIGOS</a>
+                <a href="#doctrina" class="nodo-mando n-4">DOCTRINA</a>
+                <a href="#merito" class="nodo-mando n-5">ACCESO</a>
+                <div class="nodo-mando n-1 bloqueado" style="top: 110%; transform: translateX(-50%);">TRASLADANDO CONOCIMIENTO...</div>
+            </nav>
+        </div>
+        <h1 style="font-family: 'Cinzel'; letter-spacing: 10px; margin-top: 40px;">EJE MONÁRQUICO CONFERT</h1>
+        <p style="font-family: 'Cinzel'; color: var(--oro-solido); letter-spacing: 5px;">MANDO | ORDEN | SOBERANÍA</p>
+    </header>
+
+    <section id="bosque-gris">
+        <h2>TEORÍA DEL BOSQUE GRIS</h2>
+        <div style="max-width: 900px; margin: auto; line-height: 1.8; color: #888; text-align: justify;">
+            <p>El "Bosque Gris" es el estado de entropía y muerte lenta que consume a las naciones bajo el dominio de las logias y las internacionales. Un ambiente de oscuridad sutil donde la verdad es filtrada por la burocracia parásita.</p>
+            <p><strong>Fase I: Infiltración.</strong> El parásito entra en las instituciones bajo el disfraz de "democracia".</p>
+            <p><strong>Fase II: Putrefacción.</strong> El mérito desaparece y el individuo es absorbido por el colectivismo gris.</p>
+            <p><strong>Fase III: Extirpación.</strong> Solo el Mando Único tiene la capacidad técnica de purgar la neblina.</p>
+        </div>
+    </section>
+
+    <section id="enemigos">
+        <h2>IDEOLOGÍAS ENEMIGAS</h2>
+        <div class="grid-enemigos">
+            <div class="card-enemigo">
+                <h4>COMUNISMO: EL OPIO DEL PUEBLO</h4>
+                <p>El asesino de la iniciativa. Utiliza el resentimiento para destruir la jerarquía técnica y sumir a la nación en la miseria igualitaria.</p>
+            </div>
+            <div class="card-enemigo">
+                <h4>FALSO PROGRESISMO</h4>
+                <p>No es avance, es depravación. Un nido de destrucción de la identidad que defiende a depredadores y disuelve los valores del pueblo.</p>
+            </div>
+            <div class="card-enemigo">
+                <h4>LIBERALISMO MASÓNICO</h4>
+                <p>La entrega de los recursos nacionales a intereses globalistas ocultos bajo la máscara del mercado libre.</p>
+            </div>
+            <div class="card-enemigo">
+                <h4>USURA INTERNACIONAL</h4>
+                <p>El sistema de deuda diseñado para que la nación nunca sea dueña de su propio sudor.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctrina">
+        <h2>DOCTRINA CONFERT: ORDEN Y JUSTICIA</h2>
+        <div class="doctrina-container">
+            <div class="punto-doctrina">
+                <h3>I. FUNDAMENTOS DOGMÁTICOS</h3>
+                <p>Soberanía Absoluta: La Monarquía es la única fuente legítima de ley. El mérito técnico es el único criterio de gobierno.</p>
+                <p>Guerra contra la Usura: Prohibición de la acumulación parasitaria que asfixia la competencia real.</p>
+            </div>
+            <div class="punto-doctrina">
+                <h3>II. PARLAMENTO DEL MÉRITO</h3>
+                <p>Representación Técnica: Compuesto por los mejores exponentes de cada gremio para legislar con eficiencia bajo la dirección del Soberano.</p>
+            </div>
+            <div class="punto-doctrina">
+                <h3>III. CAPITAL PRODUCTIVO</h3>
+                <p>Libre Competencia Protegida: El empresario que fabrica y emplea tiene apoyo total. Se prohíbe el monopolio bajo pena de subdivisión inmediata.</p>
+                <p>Moneda Nacional: Signo monetario respaldado por potencia productora, no por deuda externa.</p>
+            </div>
+            <div class="punto-doctrina">
+                <h3>IV. EL EJE CARACAS</h3>
+                <p>Centralismo Estratégico: Caracas es la sede del poder absoluto. Los estados poseen autonomía administrativa limitada bajo dirección centralizada.</p>
+            </div>
+            <div class="punto-doctrina">
+                <h3>V. SOBERANÍA DE NODOS</h3>
+                <p>El Soberano es el Arquitecto. El mercado es libre siempre que respete el Orden y la Justicia Productiva.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="merito">
+        <h2>PORTAL DE RECLUTAMIENTO</h2>
+        <div class="form-confert">
+            <form action="https://formspree.io/f/xaqnqeer" method="POST" id="form-eje">
+                <input type="text" name="nombre" placeholder="Nombre y Apellido" required>
+                <input type="email" name="email" placeholder="Correo Electrónico de Contacto" required>
+                <select name="area" required>
+                    <option value="">Seleccione su Capacidad Técnica</option>
+                    <option value="it">Tecnología / Ciberseguridad</option>
+                    <option value="industria">Ingeniería / Producción</option>
+                    <option value="propaganda">Propaganda / Guerra Cultural</option>
+                    <option value="estrategia">Seguridad / Inteligencia</option>
+                    <option value="estudiante">Deseo aprender la Doctrina</option>
+                </select>
+                <textarea name="utilidad" rows="5" placeholder="¿Cómo servirá su conocimiento al Eje Monárquico?"></textarea>
+                <button type="submit" class="btn-juramento">PRESENTAR JURAMENTO Y ENVIAR</button>
+                <p id="msg-status" style="text-align: center; margin-top: 15px; font-size: 0.8rem;"></p>
+            </form>
+        </div>
+
+        <div class="links-sociales">
+            <p style="color: #444;">SÍGUENOS EN LOS CANALES OFICIALES</p>
+            <a href="https://discord.gg/ZKxGZ9WU" target="_blank">DISCORD OFICIAL</a>
+            <a href="#">TIKTOK (PRÓXIMAMENTE)</a>
+        </div>
+    </section>
+
+    <footer>
+        EJE MONÁRQUICO CONFERT © 2026 | SOBERANÍA TÉCNICA | VENEZUELA - JAPÓN - COREA
+    </footer>
+
+    <script>
+        const $form = document.getElementById('form-eje');
+        const $status = document.getElementById('msg-status');
+
+        $form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            $status.innerText = "TRASLADANDO DATOS AL EJE...";
+            const data = new FormData($form);
+            const response = await fetch($form.action, {
+                method: 'POST',
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            });
+            if (response.ok) {
+                $status.innerHTML = "JURAMENTO RECIBIDO. ¿Y si la libertad no es la verdad, sino el conocimiento y análisis de nuestra historia?";
+                $form.reset();
+            } else {
+                $status.innerText = "ERROR EN EL ENLACE. REINTENTE.";
+            }
+        });
+    </script>
+</body>
+</html>
